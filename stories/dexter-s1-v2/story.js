@@ -354,7 +354,7 @@ function cameraPath() {
   const wp = .26, KW = [100.3, 1.25, 3.2], KL = [100.15, 1.3, -1.2];
   // HOOK 0 - 7: the room with the plastic, dark / the lab, bright, and one person staring
   k(0, KW, KL, 54, { creep: .3, drift: .02 });
-  k(a('умрёт') - .5, [100.3, 1.25, 2.3], [100.15, 1.3, -1.0], 44, { dur: 1.2, creep: .3 });
+  k(a('убьёт') - .5, [100.3, 1.25, 2.3], [100.15, 1.3, -1.0], 44, { dur: 1.2, creep: .3 });
   k(a('А') - .02, [.05, 1.3, 2.3], [.05, 1.45, -1.4], 54, { move: 'whip', dur: wp, creep: .22 });
   k(a('принесёт') - .3, [.05, 1.3, 1.6], [.05, 1.5, -1.0], 42, { dur: 1.0, creep: .3 });
   // INTRO 7 - 19
@@ -416,7 +416,7 @@ function cameraPath() {
   k(a('Кого', 2) - .2, [700.1, 1.45, 3.9], [700.1, 1.05, -.8], 62, { dur: 1.0, creep: .1, drift: 0 });
   keys.sort((p, q) => p.t - q.t);
   const cp = new CamPath(keys, { fps: FPS });
-  for (const [w, n] of [['умрёт', 1], ['Оно', 1], ['вместо', 1], ['безупречно', 1], ['выбирает', 1], ['поворот', 1], ['Кого', 2]]) cp.kick(a(w, n) + .04, .9);
+  for (const [w, n] of [['убьёт', 1], ['Оно', 1], ['вместо', 1], ['безупречно', 1], ['выбирает', 1], ['поворот', 1], ['Кого', 2]]) cp.kick(a(w, n) + .04, .9);
   return cp;
 }
 
@@ -445,7 +445,7 @@ export async function setup(ctx) {
   const cue = (t, type, extra = {}) => CUES.push({ t: +t.toFixed(3), type, ...extra });
   const whips = [A('А') - .02, A('ночью', 2) - .05, A('Приёмный') - .05, A('После') - .1, A('началось') - .1, A('остальном') - .1, A('Но', 2) - .1, A('Сержант') - .1, A('Дебра') - .15, A('мальчик') - .15, A('финале') - .05, A('Дебра', 2) - .1, A('вопрос') - .25];
   whips.forEach(t => cue(t - .12, 'whoosh'));
-  for (const [w, n] of [['умрёт', 1], ['Оно', 1], ['вместо', 1], ['безупречно', 1], ['выбирает', 1], ['поворот', 1], ['Кого', 2]]) cue(A(w, n) + .04, 'boom');
+  for (const [w, n] of [['убьёт', 1], ['Оно', 1], ['вместо', 1], ['безупречно', 1], ['выбирает', 1], ['поворот', 1], ['Кого', 2]]) cue(A(w, n) + .04, 'boom');
   cue(0, 'heart', { dur: A('А') }); cue(A('Оно'), 'heart', { dur: 4 }); cue(A('помнит') - .5, 'heart', { dur: 3 }); cue(A('замолчало') - .2, 'heart', { dur: 3.2 }); cue(A('вопрос'), 'heart', { dur: 14 });
   for (const w of ['Декстер', 'Кодекс', 'попадись', 'заслужил', 'коллекция', 'Газеты', 'брат']) cue(A(w) + .1, 'stab');
   cue(A('Пиши') + .1, 'stab'); cue(A('сестра', 3), 'stab'); cue(A('брат', 3), 'stab');
@@ -517,7 +517,7 @@ export function frame(t, ctx) {
   // ================= KILL ROOM =================
   else if (where === 'kill') {
     at(cast.dex, 100.45, 0, -.5);
-    cast.dex.draw({ ...base, expr: seq(t, [[0, 'neutral'], [a('умрёт'), 'focused']], 'focused'), look: -.35, lookY: .1, blink: bl(1, a('умрёт')),
+    cast.dex.draw({ ...base, expr: seq(t, [[0, 'neutral'], [a('убьёт'), 'focused']], 'focused'), look: -.35, lookY: .1, blink: bl(1, a('убьёт')),
       armR: [140 + Math.sin(t * 3) * 6, -14], armL: [30, 14], rim: { color: '#ff6a58', a: .5 }, shade: SHADE.kill });
     cast.dex.castFrom(dyn.killKey);
     const pa = ramp(t, a('Тёмным') - .1, a('Тёмным') + .8);
@@ -632,9 +632,9 @@ export function frame(t, ctx) {
   else if (where === 'rest') look = { ...focusOn(pt(600, 1.3, -.9), 6, 3), sat: 1.35, lift: [.13, .08, .16], bloom: 1.0, vignette: .35 };
   else look = { ...focusOn(pt(700.2, 1.2, -1), 6, 3.5), sat: 1.2, lift: [.1, .09, .15], bloom: .9, vignette: .36 };
   look.tint = GRADE[where].map(v => v);
-  // the hook is dark and nervous: the lamp stutters on "умрёт"
+  // the hook is dark and nervous: the lamp stutters on "убьёт"
   if (t < a('А') - .05) {
-    const strobe = t > a('умрёт') - .15 && t < a('умрёт') + .55 ? (Math.floor(t * 30) % 3 === 0 ? .25 : 1) : 1;
+    const strobe = t > a('убьёт') - .15 && t < a('убьёт') + .55 ? (Math.floor(t * 30) % 3 === 0 ? .25 : 1) : 1;
     const open = ramp(t, 0, .5);
     look.tint = look.tint.map(v => v * (.55 + .45 * open) * strobe); look.vignette += .15;
   }

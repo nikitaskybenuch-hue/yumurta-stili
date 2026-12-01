@@ -238,7 +238,7 @@ function buildRoad(scene) {
   for (const sx of [-1, 1]) { cyl(T, .5, .5, .3, flat('#2a2a36'), sx * 1.05, .5, -3.4, 16).rotation.z = Math.PI / 2; cyl(T, .5, .5, .3, flat('#2a2a36'), sx * 1.05, .5, .6, 16).rotation.z = Math.PI / 2; }
   for (const sx of [-1, 1]) { box(T, .34, .2, .06, new THREE.MeshBasicMaterial({ color: HDR_C(4, 3.6, 2.4) }), sx * .7, .95, 1.6); }
   // rear doors (hinged), and the glowing cold inside
-  const inside = box(T, 2.1, 2.3, .1, new THREE.MeshBasicMaterial({ color: HDR_C(.45, 1.0, 1.5) }), 0, 1.9, -4.9); dyn.inside = inside;
+  const inside = box(T, 2.1, 2.3, .1, new THREE.MeshBasicMaterial({ color: HDR_C(.16, .38, .62) }), 0, 1.9, -4.9); dyn.inside = inside;
   dyn.doors = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 1.15, 1.9, -4.93); T.add(p); const d = box(p, 1.15, 2.4, .06, side, -s * .575, 0, 0); return { p, s }; });
   const L = new THREE.Group();
   L.add(new THREE.HemisphereLight('#7a78d8', '#3a2a66', 1.1));
@@ -374,8 +374,8 @@ function cameraPath() {
   k(a('копирует') - .3, [499.1, 1.3, -.5], [498.9, 1.3, -2.5], 32, { dur: 1.2, creep: .3 });
   // ROAD 60 - 73.8
   k(a('Но', 2) - .1, [399.2, 1.3, 6.0], [401.2, 1.7, -.2], 54, { move: 'whip', dur: wp, creep: .22 });
-  k(a('безупречно') - .6, [400.5, 1.2, 6.2], [400.0, 1.6, -.8], 48, { move: 'cut', creep: .12 });
-  k(a('безупречно') + .9, [400.2, 1.3, 3.6], [400.0, 1.7, -2.4], 40, { dur: 1.4, creep: .32 });
+  k(a('безупречно') - .6, [400.6, 1.3, 7.4], [400.0, 1.5, -.8], 50, { move: 'cut', creep: .12 });
+  k(a('безупречно') + .9, [400.3, 1.35, 5.6], [400.0, 1.6, -1.2], 46, { dur: 1.4, creep: .32 });
   k(a('играет', 2) - .3, [403.2, 1.25, 4.6], [401.6, 1.35, .6], 46, { dur: 1.0, creep: .26 });
   // DOAKES / DEBRA 73.8 - 86
   k(a('Доукс') - .1, [-.55, 1.35, 1.9], [-2.3, 1.4, -1.0], 50, { move: 'whip', dur: wp, creep: .22 });
@@ -530,7 +530,7 @@ export function frame(t, ctx) {
     else { tr.rotation.y = Math.PI; tr.position.set(0, 0, -4.9); }
     const open = rear ? ramp(t, a('безупречно') + .15, a('безупречно') + .9) : 0;
     dyn.doors.forEach(d => { d.p.rotation.y = -d.s * open * 1.9; });
-    dyn.ice.intensity = open * 3.5; dyn.inside.visible = true;
+    dyn.ice.intensity = open * 1.2; dyn.inside.visible = true;
     if (t >= a('играет', 2) - .5) { at(cast.dex, 401.7, 0, 2.5); cast.dex.draw({ ...base, expr: seq(t, [[0, 'focused'], [a('Декстером') - .2, 'surprised']], 'focused'), look: -.85, lookY: 0, blink: bl(1, a('Декстером')), armL: [14, 8], armR: [14, 8], lit: -1, shade: SHADE.road, rim: { color: '#7ac8ff', a: .5 } }); cast.dex.castFrom(V(400, 1.6, -3.5)); }
   }
   // ================= KITCHEN =================

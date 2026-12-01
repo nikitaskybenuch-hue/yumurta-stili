@@ -1,0 +1,188 @@
+{
+ "DUR": 129.53333333333333,
+ "cues": [
+  {
+   "t": 0.447,
+   "type": "whoosh"
+  },
+  {
+   "t": 3.144,
+   "type": "whoosh"
+  },
+  {
+   "t": 15.674,
+   "type": "whoosh"
+  },
+  {
+   "t": 18.354,
+   "type": "whoosh"
+  },
+  {
+   "t": 34.064,
+   "type": "whoosh"
+  },
+  {
+   "t": 44.644,
+   "type": "whoosh"
+  },
+  {
+   "t": 120.148,
+   "type": "whoosh"
+  },
+  {
+   "t": 74.295,
+   "type": "whoosh"
+  },
+  {
+   "t": 82.498,
+   "type": "whoosh"
+  },
+  {
+   "t": 94.029,
+   "type": "whoosh"
+  },
+  {
+   "t": 99.661,
+   "type": "whoosh"
+  },
+  {
+   "t": 113.841,
+   "type": "whoosh"
+  },
+  {
+   "t": 125.128,
+   "type": "whoosh"
+  },
+  {
+   "t": 127.221,
+   "type": "whoosh"
+  },
+  {
+   "t": 1.347,
+   "type": "boom"
+  },
+  {
+   "t": 24.284,
+   "type": "boom"
+  },
+  {
+   "t": 67.384,
+   "type": "boom"
+  },
+  {
+   "t": 108.45,
+   "type": "boom"
+  },
+  {
+   "t": 126.168,
+   "type": "boom"
+  },
+  {
+   "t": 8.544,
+   "type": "stab"
+  },
+  {
+   "t": 28.904,
+   "type": "stab"
+  },
+  {
+   "t": 30.144,
+   "type": "stab"
+  },
+  {
+   "t": 33.004,
+   "type": "stab"
+  },
+  {
+   "t": 62.704,
+   "type": "stab"
+  },
+  {
+   "t": 92.739,
+   "type": "stab"
+  },
+  {
+   "t": 86.708,
+   "type": "rise",
+   "dur": 0.9
+  },
+  {
+   "t": 42.744,
+   "type": "heart",
+   "dur": 3.2
+  },
+  {
+   "t": 95.851,
+   "type": "heart",
+   "dur": 3
+  },
+  {
+   "t": 67.444,
+   "type": "wind",
+   "dur": 3.6
+  },
+  {
+   "t": 89.291,
+   "type": "cut"
+  },
+  {
+   "t": 127.533,
+   "type": "shimmer"
+  },
+  {
+   "t": 0,
+   "type": "mood",
+   "mood": "dark"
+  },
+  {
+   "t": 34.284,
+   "type": "mood",
+   "mood": "quiet"
+  },
+  {
+   "t": 44.864,
+   "type": "mood",
+   "mood": "warm"
+  },
+  {
+   "t": 55.341,
+   "type": "mood",
+   "mood": "dark"
+  },
+  {
+   "t": 120.368,
+   "type": "mood",
+   "mood": "tense"
+  },
+  {
+   "t": 73.768,
+   "type": "mood",
+   "mood": "dark"
+  },
+  {
+   "t": 87.008,
+   "type": "mood",
+   "mood": "tense"
+  },
+  {
+   "t": 94.299,
+   "type": "mood",
+   "mood": "quiet"
+  },
+  {
+   "t": 99.831,
+   "type": "mood",
+   "mood": "tense"
+  },
+  {
+   "t": 109.941,
+   "type": "mood",
+   "mood": "warm"
+  },
+  {
+   "t": 121.034,
+   "type": "mood",
+   "mood": "tense"
+  }
+ ]
+}

@@ -90,6 +90,14 @@ function mitten(g, x, y, s) {            // a round hand with a thumb nub on the
 
 // ---------- props held in a hand (drawn in design units around the hand point) ----------
 const PROPS = {
+  donuts(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.08 * s); g.strokeStyle = PLUM; g.lineWidth = 6;
+    g.fillStyle = '#f4a6c0'; g.beginPath(); g.roundRect(-70, -4, 140, 74, 8); g.fill(); g.stroke();
+    g.fillStyle = '#e885a8'; g.fillRect(-70, 14, 140, 12);
+    for (const [dx, c] of [[-36, '#fff3d6'], [0, '#8a4f2a'], [36, '#f08fb4']]) { g.fillStyle = '#d9a05b'; g.beginPath(); g.ellipse(dx, -12, 26, 17, 0, 0, 6.29); g.fill(); g.stroke();
+      g.fillStyle = c; g.beginPath(); g.ellipse(dx, -16, 21, 11, 0, 0, 6.29); g.fill(); g.fillStyle = '#4a2a3a'; g.beginPath(); g.ellipse(dx, -15, 6, 3.5, 0, 0, 6.29); g.fill(); }
+    g.restore(); },
+  folder(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.15 * s); g.fillStyle = '#e8c878'; g.strokeStyle = PLUM; g.lineWidth = 6; g.beginPath(); g.roundRect(-40, -50, 80, 100, 6); g.fill(); g.stroke(); g.restore(); },
+  notebook(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.2 * s); g.fillStyle = '#7a1f2a'; g.strokeStyle = PLUM; g.lineWidth = 6; g.beginPath(); g.roundRect(-38, -50, 76, 100, 6); g.fill(); g.stroke(); g.fillStyle = '#f2d98a'; g.fillRect(-26, -34, 52, 10); g.restore(); },
   brush(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(-.5 * s); g.fillStyle = '#9a6a3a'; g.strokeStyle = PLUM; g.lineWidth = 6;
     g.beginPath(); g.roundRect(-6, -70, 12, 90, 5); g.fill(); g.stroke(); g.fillStyle = '#f2e6c8'; g.beginPath(); g.roundRect(-14, -112, 28, 46, 8); g.fill(); g.stroke(); g.restore(); },
   trowel(g, x, y, s) { g.save(); g.translate(x, y); g.rotate(.9 * s); g.fillStyle = '#7a5a3a'; g.strokeStyle = PLUM; g.lineWidth = 6;
@@ -132,6 +140,21 @@ function hat(g, kind, w, h, look, lit) {
     g.strokeStyle = PLUM; cap(); g.stroke();
     g.fillStyle = shade(col, .62); g.beginPath(); g.roundRect(-w * .48, -h * .47, w * .96, h * .11, 12); g.fill(); g.stroke();
     g.strokeStyle = shade(col, 1.35); g.lineWidth = 3; g.setLineDash([9, 9]); g.beginPath(); g.moveTo(-w * .42, -h * .415); g.lineTo(w * .42, -h * .415); g.stroke(); g.setLineDash([]);
+  } else if (kind === 'hair') {                          // dark / light hair that follows the skull
+    const col = look.hairColor || '#2a1f1a', st = look.hairStyle || 'short';
+    const top = () => { g.beginPath(); g.moveTo(-w * .5, -h * .1); g.bezierCurveTo(-w * .6, -h * .66, -w * .28, -h * .74, 0, -h * .7); g.bezierCurveTo(w * .3, -h * .74, w * .6, -h * .66, w * .5, -h * .1);
+      g.bezierCurveTo(w * .42, -h * .3, w * .22, -h * .34, w * .02, -h * .31); g.bezierCurveTo(-w * .2, -h * .36, -w * .4, -h * .3, -w * .5, -h * .1); g.closePath(); };
+    if (st === 'long') for (const sg of [-1, 1]) { g.fillStyle = col; g.beginPath(); g.moveTo(sg * w * .46, -h * .2); g.bezierCurveTo(sg * w * .66, -h * .05, sg * w * .66, h * .5, sg * w * .5, h * .7); g.lineTo(sg * w * .34, h * .62); g.bezierCurveTo(sg * w * .5, h * .3, sg * w * .46, h * .1, sg * w * .42, -h * .05); g.closePath(); g.fill(); g.stroke(); }
+    shaded(g, top, { cx: 0, cy: -h * .45, w: w * 1.1, h: h * .5 }, col, shade(col, .6), { lit, blur: 10, push: .14, lift: .1 });
+    g.strokeStyle = PLUM; top(); g.stroke();
+    if (st === 'spike') { g.fillStyle = col; for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(k * w * .16 - w * .07, -h * .66); g.lineTo(k * w * .16, -h * .86 + Math.abs(k) * h * .05); g.lineTo(k * w * .16 + w * .07, -h * .66); g.closePath(); g.fill(); g.stroke(); } }
+  } else if (kind === 'cap') {                           // a police cap: navy crown, a gold badge, a short visor
+    const col = look.hatColor || '#26335a';
+    const crown = () => { g.beginPath(); g.moveTo(-w * .46, -h * .42); g.quadraticCurveTo(-w * .5, -h * .86, 0, -h * .88); g.quadraticCurveTo(w * .5, -h * .86, w * .46, -h * .42); g.closePath(); };
+    shaded(g, crown, { cx: 0, cy: -h * .65, w: w * .92, h: h * .46 }, shade(col, 1.2), shade(col, .65), { lit, blur: 12, push: .14, lift: .12 });
+    g.strokeStyle = PLUM; crown(); g.stroke();
+    g.fillStyle = shade(col, .55); g.beginPath(); g.roundRect(-w * .52, -h * .5, w * 1.04, h * .12, 10); g.fill(); g.stroke();
+    g.fillStyle = '#e8b83a'; g.beginPath(); g.arc(0, -h * .66, w * .07, 0, 6.29); g.fill(); g.lineWidth = 6; g.stroke();
   } else if (kind === 'cook') {                        // a toque: puffy top, straight band
     const o = -h * .1;
     const puff = () => { g.beginPath(); g.moveTo(-w * .3, o - h * .5); g.bezierCurveTo(-w * .62, o - h * .62, -w * .46, o - h * 1.12, -w * .12, o - h * .98);

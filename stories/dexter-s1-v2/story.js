@@ -354,9 +354,9 @@ function cameraPath() {
   const wp = .26, KW = [100.3, 1.25, 3.2], KL = [100.15, 1.3, -1.2];
   // HOOK 0 - 7: the room with the plastic, dark / the lab, bright, and one person staring
   k(0, KW, KL, 54, { creep: .3, drift: .02 });
-  k(a('убьёт') - .5, [100.3, 1.25, 2.3], [100.15, 1.3, -1.0], 44, { dur: 1.2, creep: .3 });
+  k(a('убьёт') + .1, [100.3, 1.25, 2.3], [100.15, 1.3, -1.0], 44, { dur: .9, creep: .3 });
   k(a('А') - .02, [.05, 1.3, 2.3], [.05, 1.45, -1.4], 54, { move: 'whip', dur: wp, creep: .22 });
-  k(a('принесёт') - .3, [.05, 1.3, 1.6], [.05, 1.5, -1.0], 42, { dur: 1.0, creep: .3 });
+  k(a('принесёт') + .25, [.05, 1.3, 1.6], [.05, 1.5, -1.0], 42, { dur: .7, creep: .3 });
   // INTRO 7 - 19
   k(a('Знакомьтесь') + .05, [-2.2, 1.45, 1.0], [-.7, 1.25, -2.5], 52, { dur: 1.1, creep: .2 });
   k(a('Декстер') - .1, [-.7, 1.32, .5], [-.72, 1.45, -1.6], 38, { dur: .9, creep: .3 });
@@ -415,6 +415,7 @@ function cameraPath() {
   k(a('Ты') - .1, [700.1, 1.45, 4.1], [700.1, 1.05, -.8], 64, { dur: 1.4, creep: .1, drift: 0 });
   k(a('Кого', 2) - .2, [700.1, 1.45, 3.9], [700.1, 1.05, -.8], 62, { dur: 1.0, creep: .1, drift: 0 });
   keys.sort((p, q) => p.t - q.t);
+  keys.forEach((kk, i) => { if (i && kk.move !== 'cut' && kk.t - (kk.dur ?? 1) < keys[i - 1].t - .001) console.warn('KEY OVERLAP at', kk.t.toFixed(2), 'dur', kk.dur, 'prev', keys[i - 1].t.toFixed(2)); });
   const cp = new CamPath(keys, { fps: FPS });
   for (const [w, n] of [['убьёт', 1], ['Оно', 1], ['вместо', 1], ['безупречно', 1], ['выбирает', 1], ['поворот', 1], ['Кого', 2]]) cp.kick(a(w, n) + .04, .9);
   return cp;
@@ -520,6 +521,10 @@ export function frame(t, ctx) {
     cast.dex.draw({ ...base, expr: seq(t, [[0, 'neutral'], [a('убьёт'), 'focused']], 'focused'), look: -.35, lookY: .1, blink: bl(1, a('убьёт')),
       armR: [140 + Math.sin(t * 3) * 6, -14], armL: [30, 14], rim: { color: '#ff6a58', a: .5 }, shade: SHADE.kill });
     cast.dex.castFrom(dyn.killKey);
+    if (t < a('А')) {                                          // hook: two eyes open in the dark, behind him, on "ночью"
+      const eo = ramp(t, a('ночью') - .1, a('ночью') + .35) * (1 - ramp(t, a('А') - .3, a('А') - .05));
+      dyn.eyes.forEach((e, i) => { e.position.set(99.72 + i * .42, 1.9, -1.3); e.scale.setScalar(.22 + .1 * Math.sin(t * 9)); e.material.opacity = eo; e.visible = eo > .02; });
+    }
     const pa = ramp(t, a('Тёмным') - .1, a('Тёмным') + .8);
     if (pa > 0 && t > a('ночью', 2)) {
       const sc = 1.15 + .45 * ramp(t, a('Оно'), a('Оно') + 1.8);
@@ -642,7 +647,7 @@ export function frame(t, ctx) {
   if (where === 'cont') { look.vignette += .35 * dk; look.tint = look.tint.map(v => v * (1 - .55 * dk)); }
   const end = ramp(t, DUR - 1.0, DUR - .05); look.tint = look.tint.map(v => v * (1 - .6 * end));
   look.blur = cp.moving > .15 ? 12 : 0;
-  look.flash = 0;
+  look.flash = t >= a('убьёт') && t < a('убьёт') + 2 / FPS ? .55 : 0;       // the hook's hit
   return look;
 }
 

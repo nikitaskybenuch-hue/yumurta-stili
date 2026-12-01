@@ -149,8 +149,11 @@ for c in cues['cues']:
 
 # ------------------------------------------------------------------ mix: voice on top, music ducked under it
 voice = load(story / 'voice' / 'voice.wav'); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
-win = int(.05 * SR); ve = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode='same'))
-active = np.convolve((ve > .02).astype(float), np.ones(int(.25 * SR)) / int(.25 * SR), mode='same')
+def boxavg(x, w):
+    c = np.cumsum(np.concatenate([[0.0], x.astype(np.float64)])); h = w // 2
+    i = np.arange(len(x)); lo = np.clip(i - h, 0, len(x)); hi = np.clip(i + w - h, 0, len(x)); return (c[hi] - c[lo]) / w
+win = int(.05 * SR); ve = np.sqrt(boxavg(voice ** 2, win))
+active = boxavg((ve > .02).astype(float), int(.25 * SR))
 duck = 1 - .45 * np.clip(active, 0, 1)
 def rms(x): return np.sqrt(np.mean(x[np.abs(x) > 1e-5] ** 2)) if np.any(np.abs(x) > 1e-5) else 1
 vr = rms(voice)

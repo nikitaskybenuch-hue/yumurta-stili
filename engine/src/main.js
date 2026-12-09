@@ -35,8 +35,10 @@ function one(t) {
   post.render(scene, cam, look);
   return look;
 }
+const LAYER = q.get('layer') || '';
 window.render = (t) => {
   const look = story.frame(t, ctx) || {};
+  if (LAYER === 'cards') { g.clearRect(0, 0, W, H); if (story.overlayCards) story.overlayCards(g, t, ctx); return; }
   const n = look.blur ? Math.max(2, Math.round(look.blur)) : 1;
   if (n === 1) { post.render(scene, cam, look); g.globalAlpha = 1; g.drawImage(glc, 0, 0); }
   else {
@@ -48,7 +50,7 @@ window.render = (t) => {
     g.globalAlpha = 1;
   }
   if (!q.has('nocap') && look.captions !== false) drawCaption(g, groups, t, W, H);
-  if (story.overlay) story.overlay(g, t, ctx);
+  if (LAYER === 'base') { if (story.overlayBase) story.overlayBase(g, t, ctx); } else if (story.overlay) story.overlay(g, t, ctx);
 };
 window.__meta = { DUR: story.DUR, FPS: story.FPS || 30, NAME: story.NAME || STORY, W, H, CUES: story.CUES || [] };
 window.__ready = true;

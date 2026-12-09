@@ -23,7 +23,7 @@ const page = await browser.newPage();
 page.on('pageerror', e => console.log('PAGEERROR', e.message));
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('CONSOLE', m.text()); });
 await page.setViewport({ width: 540, height: 960 });
-await page.goto(`http://127.0.0.1:${port}/engine/index.html?story=${story}&capture=1&scale=${scale}`, { waitUntil: 'load' });
+await page.goto(`http://127.0.0.1:${port}/engine/index.html?story=${story}&capture=1&scale=${scale}${args.layer ? '&layer=' + args.layer : ''}`, { waitUntil: 'load' });
 await page.waitForFunction(() => window.__ready, { timeout: 120000 });
 const meta = await page.evaluate(() => window.__meta);
 fs.mkdirSync(path.join(SD, 'audio'), { recursive: true });
@@ -50,9 +50,10 @@ if (args.stills) {
 } else {
   const FPS = meta.FPS, from = +(args.from || 0), to = +(args.to || meta.DUR), N = Math.round((to - from) * FPS);
   const name = args.name || meta.NAME + (scale !== 1 ? `_x${scale}` : '');
-  const silent = path.join(OUT, name + '_video.mp4');
+  const isCards = args.layer === 'cards';
+  const silent = path.join(OUT, name + (isCards ? '_video.mov' : '_video.mp4'));
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', String(args.crf || 16), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', silent], { stdio: ['pipe', 'inherit', 'inherit'] });
+    ...(isCards ? ['-c:v', 'png', '-pix_fmt', 'rgba', silent] : ['-c:v', 'libx264', '-preset', 'slow', '-crf', String(args.crf || 16), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', silent])], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t1 = Date.now();
   for (let i = 0; i < N; i++) {
     const buf = await grab(from + i / FPS);
@@ -62,8 +63,8 @@ if (args.stills) {
   ff.stdin.end(); await new Promise(r => ff.on('close', r));
   console.log(`\n${N} frames in ${((Date.now() - t1) / 1000).toFixed(1)} s`);
   const mix = path.join(SD, 'audio', 'mix.wav');
-  const final = path.join(OUT, name + '.mp4');
-  if (fs.existsSync(mix)) {
+  const final = path.join(OUT, name + (isCards ? '.mov' : '.mp4'));
+  if (fs.existsSync(mix) && !isCards) {
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-ss', String(from), '-t', String(to - from), '-i', mix, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest', final]);
     fs.unlinkSync(silent);
   } else fs.renameSync(silent, final);

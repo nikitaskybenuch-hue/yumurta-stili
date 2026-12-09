@@ -1,0 +1,255 @@
+{
+ "DUR": 164.1,
+ "cues": [
+  {
+   "t": 2.154,
+   "type": "whoosh"
+  },
+  {
+   "t": 13.481,
+   "type": "whoosh"
+  },
+  {
+   "t": 22.903,
+   "type": "whoosh"
+  },
+  {
+   "t": 38.125,
+   "type": "whoosh"
+  },
+  {
+   "t": 46.455,
+   "type": "whoosh"
+  },
+  {
+   "t": 56.475,
+   "type": "whoosh"
+  },
+  {
+   "t": 72.979,
+   "type": "whoosh"
+  },
+  {
+   "t": 85.935,
+   "type": "whoosh"
+  },
+  {
+   "t": 95.961,
+   "type": "whoosh"
+  },
+  {
+   "t": 109.532,
+   "type": "whoosh"
+  },
+  {
+   "t": 118.235,
+   "type": "whoosh"
+  },
+  {
+   "t": 130.531,
+   "type": "whoosh"
+  },
+  {
+   "t": 140.37,
+   "type": "whoosh"
+  },
+  {
+   "t": 0.786,
+   "type": "boom"
+  },
+  {
+   "t": 20.282,
+   "type": "boom"
+  },
+  {
+   "t": 26.225,
+   "type": "boom"
+  },
+  {
+   "t": 79.763,
+   "type": "boom"
+  },
+  {
+   "t": 125.521,
+   "type": "boom"
+  },
+  {
+   "t": 103.937,
+   "type": "boom"
+  },
+  {
+   "t": 149.04,
+   "type": "boom"
+  },
+  {
+   "t": 35.146,
+   "type": "stab"
+  },
+  {
+   "t": 71.575,
+   "type": "stab"
+  },
+  {
+   "t": 100.045,
+   "type": "stab"
+  },
+  {
+   "t": 160.214,
+   "type": "stab"
+  },
+  {
+   "t": 0,
+   "type": "heart",
+   "dur": 2.294
+  },
+  {
+   "t": 20.242,
+   "type": "heart",
+   "dur": 4
+  },
+  {
+   "t": 111.295,
+   "type": "heart",
+   "dur": 3
+  },
+  {
+   "t": 54.526,
+   "type": "heart",
+   "dur": 3.2
+  },
+  {
+   "t": 140.74,
+   "type": "heart",
+   "dur": 22
+  },
+  {
+   "t": 7.412,
+   "type": "stab"
+  },
+  {
+   "t": 29.495,
+   "type": "stab"
+  },
+  {
+   "t": 30.427,
+   "type": "stab"
+  },
+  {
+   "t": 33.054,
+   "type": "stab"
+  },
+  {
+   "t": 45.407,
+   "type": "stab"
+  },
+  {
+   "t": 75.382,
+   "type": "stab"
+  },
+  {
+   "t": 108.424,
+   "type": "stab"
+  },
+  {
+   "t": 150.264,
+   "type": "stab"
+  },
+  {
+   "t": 151.479,
+   "type": "stab"
+  },
+  {
+   "t": 152.645,
+   "type": "stab"
+  },
+  {
+   "t": 103.597,
+   "type": "rise",
+   "dur": 0.9
+  },
+  {
+   "t": 79.823,
+   "type": "wind",
+   "dur": 3.6
+  },
+  {
+   "t": 161.7,
+   "type": "shimmer"
+  },
+  {
+   "t": 0,
+   "type": "mood",
+   "mood": "tense"
+  },
+  {
+   "t": 6.567,
+   "type": "mood",
+   "mood": "dark"
+  },
+  {
+   "t": 16.335,
+   "type": "mood",
+   "mood": "tense"
+  },
+  {
+   "t": 23.073,
+   "type": "mood",
+   "mood": "dark"
+  },
+  {
+   "t": 46.675,
+   "type": "mood",
+   "mood": "quiet"
+  },
+  {
+   "t": 56.695,
+   "type": "mood",
+   "mood": "warm"
+  },
+  {
+   "t": 65.655,
+   "type": "mood",
+   "mood": "dark"
+  },
+  {
+   "t": 73.199,
+   "type": "mood",
+   "mood": "tense"
+  },
+  {
+   "t": 86.155,
+   "type": "mood",
+   "mood": "dark"
+  },
+  {
+   "t": 103.897,
+   "type": "mood",
+   "mood": "tense"
+  },
+  {
+   "t": 109.802,
+   "type": "mood",
+   "mood": "quiet"
+  },
+  {
+   "t": 118.405,
+   "type": "mood",
+   "mood": "tense"
+  },
+  {
+   "t": 126.897,
+   "type": "mood",
+   "mood": "warm"
+  },
+  {
+   "t": 136.457,
+   "type": "mood",
+   "mood": "tense"
+  },
+  {
+   "t": 140.74,
+   "type": "mood",
+   "mood": "tense"
+  }
+ ]
+}

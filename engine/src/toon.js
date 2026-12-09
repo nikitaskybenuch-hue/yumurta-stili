@@ -386,8 +386,8 @@ export class Toon {
       g.strokeStyle = shade(cloth, .5); g.lineWidth = 5; g.lineJoin = 'round';
       g.beginPath(); g.moveTo(cx - tw * .34, bodyTop + 2); g.lineTo(cx, bodyTop + 64); g.lineTo(cx + tw * .34, bodyTop + 2); g.stroke();
     }
-    if (L.apron) { g.fillStyle = '#f7f3ea'; g.strokeStyle = shade('#f7f3ea', .7); g.lineWidth = 4; g.beginPath(); g.roundRect(cx - bw * .34, bodyTop + 100, bw * .68, bodyBot - bodyTop - 112, 16); g.fill(); g.stroke();
-      g.beginPath(); g.roundRect(cx - 26, bodyTop + 190, 52, 42, 8); g.stroke(); }
+    if (L.apron) { g.save(); g.globalAlpha = L.apronAlpha ?? 1; g.fillStyle = L.apronColor || '#f7f3ea'; g.strokeStyle = shade(L.apronColor || '#f7f3ea', .7); g.lineWidth = 4; g.beginPath(); g.roundRect(cx - bw * .34, bodyTop + 100, bw * .68, bodyBot - bodyTop - 112, 16); g.fill(); g.stroke();
+      g.beginPath(); g.roundRect(cx - 26, bodyTop + 190, 52, 42, 8); g.stroke(); g.restore(); }
     if (L.buttons) { g.fillStyle = L.buttons; g.strokeStyle = shade(L.buttons, .55); g.lineWidth = 3; for (let y = bodyTop + 84; y < bodyBot - 50; y += 50) { g.beginPath(); g.arc(cx + 2, y, 8, 0, 6.29); g.fill(); g.stroke(); } }
     if (L.lapel) { g.fillStyle = shade(cloth, .78); g.strokeStyle = shade(cloth, .45); g.lineWidth = 4; for (const sg of [-1, 1]) { g.beginPath(); g.moveTo(cx + sg * 6, bodyTop + 4); g.lineTo(cx + sg * tw * .34, bodyTop + 4); g.lineTo(cx + sg * tw * .2, bodyTop + 110); g.lineTo(cx + sg * 6, bodyTop + 70); g.closePath(); g.fill(); g.stroke(); } }
     if (L.shirt) { g.fillStyle = L.shirt; g.beginPath(); g.moveTo(cx - 28, bodyTop + 2); g.lineTo(cx + 28, bodyTop + 2); g.lineTo(cx + 4, bodyTop + 120); g.lineTo(cx - 4, bodyTop + 120); g.closePath(); g.fill(); }

@@ -428,6 +428,12 @@ export class Toon {
     if (L.beard) beard(g, hw, hh, L, lit);
     if (L.hat && !L.hatBack) hat(g, L.hat, hw, hh, L, lit);
     face(g, hw, hh, p, L);                                                     // after the hat: raised brows stay visible on its edge
+    if (L.glasses) {                                                           // round wire glasses (Masuka)
+      const tn = clamp(p.look || 0, -1, 1), tvv = clamp(p.lookY || 0, -1, 1), gx = tn * hw * .1, gy = tvv * hh * .045 + (L.hat ? hh * .035 : 0), gey = gy - hh * .045 + hw * .0;
+      g.strokeStyle = L.glasses; g.lineWidth = 7; g.lineCap = 'round';
+      for (const sg of [-1, 1]) { g.beginPath(); g.arc(gx + sg * hw * .14, gey, hw * .118, 0, 6.29); g.stroke(); }
+      g.beginPath(); g.moveTo(gx - hw * .024, gey - hw * .02); g.lineTo(gx + hw * .024, gey - hw * .02); g.stroke();
+    }
     if (p.sweat) { g.globalAlpha = Math.min(1, p.sweat); g.fillStyle = '#9fd4ff'; g.strokeStyle = PLUM; g.lineWidth = 5; g.beginPath(); g.moveTo(hw * .44, -hh * .3); g.quadraticCurveTo(hw * .58, -hh * .08, hw * .47, -hh * .04); g.quadraticCurveTo(hw * .35, -hh * .08, hw * .44, -hh * .3); g.fill(); g.stroke(); g.globalAlpha = 1; }
     if (p.laughMarks) { g.strokeStyle = PLUM; g.lineWidth = 6; g.lineCap = 'round'; g.globalAlpha = p.laughMarks; for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const a = (-40 + k * 25) * D2R; g.beginPath(); g.moveTo(s * (hw * .62 + 6), -hh * .1 + Math.sin(a) * 60); g.lineTo(s * (hw * .62 + 36), -hh * .1 + Math.sin(a) * 80); g.stroke(); } g.globalAlpha = 1; }
     g.restore();

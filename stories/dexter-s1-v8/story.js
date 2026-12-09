@@ -431,7 +431,8 @@ function cameraPath() {
   k(a('Подпишись') - .4, [700.2, 1.3, 2.9], [700.5, 1.2, -.5], 48, { dur: 1.2, creep: .1, drift: 0 });
   keys.sort((p, q) => p.t - q.t);
   keys.forEach((kk, i) => { if (i && kk.move !== 'cut' && kk.t - (kk.dur ?? 1) < keys[i - 1].t - .001) console.warn('KEY OVERLAP at', kk.t.toFixed(2), 'dur', kk.dur, 'prev', keys[i - 1].t.toFixed(2)); });
-  const cp = new CamPath(keys, { fps: FPS });
+  keys.forEach(kk => { kk.drift = 0; if ((kk.fov || 0) >= 44) kk.fov *= .92; });        // no sideways drift; wide shots a little tighter
+  const cp = new CamPath(keys, { fps: FPS, drift: 0 });
   for (const [w, n] of [['убийца', 1], ['Оно', 1], ['вместо', 1], ['безупречно', 1], ['выбирает', 1], ['поворот', 1], ['Кого', 2], ['странное', 1], ['вмешивается', 1], ['ухажёра', 1]]) cp.kick(a(w, n) + .04, .9);
   return cp;
 }
@@ -990,6 +991,27 @@ export function frame(t, ctx) {
   const end = ramp(t, DUR - 1.0, DUR - .05); look.tint = look.tint.map(v => v * (1 - .6 * end));
   look.blur = cp.moving > .15 ? 12 : 0;
   look.flash = t >= a('убийца') && t < a('убийца') + 2 / FPS ? .55 : 0;       // the hook's hit
+  // ---- auto-framing: the camera turns to keep the shot's main character (or the pair) in the middle, never off to the side
+  if (cp.moving < .05) {
+    cam.updateMatrixWorld(true); const fwd = new THREE.Vector3(); cam.getWorldDirection(fwd); const cands = [];
+    for (const [k, c] of Object.entries(cast)) {
+      if (!c.mesh.visible || k === 'pass' || k === 'dexM' || k === 'waiter' || Math.abs(c.mesh.rotation.z) > .1) continue;
+      const m = c.mesh.position, hh = (c.look.height || 1.7) * c.mesh.scale.x, head = new THREE.Vector3(m.x, m.y + hh * .84, m.z), d = head.clone().sub(cam.position), dist = d.length(); if (dist < .3) continue;
+      cands.push({ k, head, dist, ang: Math.acos(Math.max(-1, Math.min(1, d.normalize().dot(fwd)))) });
+    }
+    cands.sort((p, q) => p.ang - q.ang);
+    if (cands.length && cands[0].ang < .6) {
+      const p0 = cands[0]; const sum = p0.head.clone().multiplyScalar(2); let wsum = 2;
+      for (const c of cands.slice(1)) if (c.ang < .28 && c.head.distanceTo(p0.head) < 2.6) { sum.add(c.head); wsum++; }
+      const tgt = sum.multiplyScalar(1 / wsum), yoff = THREE.MathUtils.lerp(.04, .34, THREE.MathUtils.clamp((cam.fov - 30) / 30, 0, 1));
+      tgt.y -= yoff; cam.up.set(0, 1, 0); cam.lookAt(tgt); look.focus = p0.dist;
+      // a pair must fit: widen the lens until every included head sits inside the frame with room for the body
+      cam.updateMatrixWorld(true); let mx = 0;
+      for (const c of [p0, ...cands.slice(1).filter(c => c.ang < .28 && c.head.distanceTo(p0.head) < 2.6)]) mx = Math.max(mx, Math.abs(c.head.clone().project(cam).x));
+      if (mx > .58) { cam.fov = Math.min(72, 2 * Math.atan(Math.tan(cam.fov * Math.PI / 360) * mx / .58) * 180 / Math.PI); cam.updateProjectionMatrix(); }
+      cam.rotateZ(.0018 * Math.sin(t * 4.4));
+    }
+  }
   return look;
 }
 
